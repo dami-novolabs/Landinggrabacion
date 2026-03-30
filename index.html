@@ -5,6 +5,27 @@
       <meta charset="UTF-8" />
       <meta name="viewport" content="width=device-width, initial-scale=1.0" />
       <title>Landing Grabacion</title>
+      <script type="text/javascript">
+        (function(funnel) {
+          var deferredEvents = [];
+          window.funnelytics = {
+            events: {
+              trigger: function (name, attributes, callback, opts) {
+                deferredEvents.push({name: name, attributes: attributes, callback: callback, opts: opts});
+              }
+            }
+          };
+          var insert = document.getElementsByTagName('script')[0],
+          script = document.createElement('script');
+          script.addEventListener('load', function() {
+            window.funnelytics.init(funnel, false, deferredEvents, {"anonymiseUsers":false});
+          });
+          script.src = 'https://cdn.funnelytics.io/track-v3.js';
+          script.type = 'text/javascript';
+          script.async = true;
+          insert.parentNode.insertBefore(script, insert);
+        })('c2d5dc0b-128e-439e-ae59-ca7286e65b86');
+      </script>
     </head>
 
     <body>
